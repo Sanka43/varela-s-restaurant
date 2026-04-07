@@ -1,0 +1,289 @@
+:root {
+  --menu-bg: #101114;
+  --menu-gold: #c9a227;
+  --menu-gold-dim: rgba(201, 162, 39, 0.35);
+  --menu-header-text: #0a0a0a;
+}
+
+body.menu-page {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 22%),
+    var(--menu-bg);
+  color: var(--menu-gold);
+  min-height: 100vh;
+  padding: 28px 0 48px;
+}
+
+.logo-link {
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -44px;
+  left: 12px;
+  z-index: 1000;
+  background: var(--menu-gold);
+  color: #101114;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+.menu-page .site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: min(1100px, 94vw);
+  margin: 0 auto;
+  padding: 18px 0 28px;
+  border-bottom: 1px solid var(--menu-gold-dim);
+}
+
+.menu-page .logo {
+  line-height: 1;
+}
+
+.menu-page .logo-main {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.menu-page .logo-sub {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.menu-page nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.menu-page nav a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-page nav a:hover {
+  color: var(--menu-gold);
+  border-color: var(--menu-gold);
+}
+
+.menu-page nav a[aria-current="page"] {
+  color: var(--menu-gold);
+  border-color: var(--menu-gold);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--menu-gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.menu-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(1100px, 94vw);
+  margin: 0 auto;
+  gap: 28px 32px;
+  align-items: start;
+  padding-top: 24px;
+}
+
+.menu-block {
+  margin-bottom: 8px;
+}
+
+.menu-block--spaced {
+  margin-top: 24px;
+}
+
+/* Gold parallelogram section title */
+.section-title {
+  display: inline-block;
+  margin-bottom: 14px;
+  transform: skewX(-14deg);
+  background: var(--menu-gold);
+  padding: 8px 26px 7px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.section-title span {
+  display: inline-block;
+  transform: skewX(14deg);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--menu-header-text);
+}
+
+.kids-note {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  margin: -6px 0 12px;
+  opacity: 0.95;
+  font-weight: 700;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--menu-gold-dim);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+.menu-row .item {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.menu-row .price {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #d9b445;
+}
+
+.menu-row .price:empty {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .menu-columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .menu-page .site-header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .menu-page nav {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  body.menu-page {
+    padding: 18px 0 28px;
+  }
+
+  .menu-page .site-header,
+  .menu-columns {
+    width: min(1100px, 92vw);
+  }
+
+  .menu-page .site-header {
+    padding: 12px 0 20px;
+    gap: 10px;
+  }
+
+  .menu-page .logo-main {
+    font-size: 1.4rem;
+  }
+
+  .menu-page .logo-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.32em;
+  }
+
+  .menu-page nav {
+    gap: 8px 12px;
+  }
+
+  .menu-page nav a {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menu-columns {
+    gap: 24px;
+    padding-top: 18px;
+  }
+
+  .section-title {
+    padding: 7px 20px 6px;
+    margin-bottom: 10px;
+  }
+
+  .section-title span {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .menu-row {
+    font-size: 0.62rem;
+    gap: 8px;
+    padding: 7px 0;
+  }
+
+  .kids-note {
+    font-size: 0.62rem;
+    margin: -3px 0 8px;
+  }
+
+  .menu-block--spaced {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .menu-page .site-header,
+  .menu-columns {
+    width: 94vw;
+  }
+
+  .menu-page .logo-main {
+    font-size: 1.26rem;
+  }
+
+  .menu-page nav a {
+    font-size: 0.6rem;
+  }
+
+  .menu-row {
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
